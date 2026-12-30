@@ -1,72 +1,91 @@
-Specular_Highlight_Project/
-|
-|-- data/
-|   `-- selected30/
-|       |-- PNG_Input/                    # 30 selected endoscopic input images
-|       `-- GT_PNG_Reference/             # Paired reference images (*_gt.png)
-|
-|-- masks/
-|   |-- annotator_A/                      # Annotation masks from annotator A
-|   |-- annotator_B/                      # Annotation masks from annotator B
-|   |-- auto_proposals_part3A/             # Automatic masks used as annotation starting points
-|   `-- adjudicated/                      # Final masks after manual disagreement review
-|
-|-- metadata/
-|   `-- selected30_manifest.csv           # Selected pair IDs, filenames, dimensions and file hashes
-|
-`-- results/
-    |-- baseline/                         # Part 1: fixed-HSV detection and inpainting results
-    |   |-- 01_raw_threshold/              # Initial HSV threshold masks
-    |   |-- 02_after_closing/               # Masks after morphological closing
-    |   |-- 03_after_opening/               # Masks after morphological opening
-    |   |-- 04_after_dilation/              # Masks after dilation
-    |   |-- 05_final_masks/                 # Final baseline highlight masks
-    |   |-- 06_telea/                       # Telea-restored images
-    |   |-- 07_navier_stokes/               # Navier–Stokes-restored images
-    |   |-- 08_comparisons/                 # Input, mask and restoration comparisons
-    |   |-- baseline_run_summary.csv        # Per-image baseline processing summary
-    |   `-- baseline_parameters.json       # Baseline thresholds and settings
-    |
-    |-- improvements/                     # Empty/initial folder created during preprocessing; Part 2 does not use it
-    |
-    |-- improvements_corrected/           # Part 2: improvement experiment outputs
-    |   |-- 01_adaptive_otsu/
-    |   |   |-- raw_masks/                  # Raw adaptive Otsu masks
-    |   |   |-- final_masks/                # Final Otsu masks
-    |   |   `-- comparisons/                # Fixed-threshold vs Otsu comparisons
-    |   |-- 02_dilation_optimization/
-    |   |   |-- final_masks/                # Masks grouped by kernel_3, kernel_7, kernel_15, kernel_25
-    |   |   `-- comparisons/                # Dilation-size comparisons
-    |   |-- 03_inpainting_comparison/
-    |   |   |-- telea/                      # Telea outputs
-    |   |   |-- navier_stokes/               # Navier–Stokes outputs
-    |   |   |-- median_fill/                 # Median-fill outputs
-    |   |   `-- comparisons/                # Inpainting-method comparisons
-    |   |-- 04_aspect_ratio_filtering_optional/
-    |   |   |-- filtered_masks/             # Masks after optional aspect-ratio filtering
-    |   |   `-- comparisons/                # Before/after filtering comparisons
-    |   |-- 05_resampling_quantization_required/
-    |   |   |-- sample_outputs/             # Detailed outputs for one representative image pair
-    |   |   `-- comparisons/                # Resampling/quantization comparisons
-    |   `-- 06_reports/                     # CSV experiment reports and JSON settings
-    |
-    |-- evaluation/
-    |   |-- part3_detection/                # Part 3A: annotation agreement and detection evaluation
-    |   |   |-- 01_annotator_agreement/      # A/B annotation agreement CSV reports
-    |   |   |-- 02_adjudication_review/     # Disagreement overlays and temporary union masks
-    |   |   |   |-- adjudication_union_seeds/
-    |   |   |   `-- disagreement_visualizations/
-    |   |   |-- 03_detection_metrics/       # IoU, precision and recall reports
-    |   |   |-- 04_failure_analysis/        # Failure-review CSV and detector failure overlays
-    |   |   |   `-- Adaptive_Otsu/
-    |   |   `-- visual_comparisons/         # Original, detected mask and restored-image panels
-    |   `-- part3B_synthetic_restoration/   # Part 3B: synthetic highlight restoration evaluation
-    |       |-- 01_clean_reference_patches/ # Extracted glare-free patches
-    |       |-- 02_synthetic_highlights/    # Patches with artificial highlights
-    |       |-- 03_exact_synthetic_masks/   # Ground-truth masks for artificial highlights
-    |       |-- 04_restored_images/         # Telea and Navier–Stokes restorations
-    |       |-- 05_visual_comparisons/       # Side-by-side restoration comparisons
-    |       `-- 06_metrics/                 # PSNR/SSIM results and patch manifests
-    |
-    `-- visual_comparisons/                # General dataset visual summaries
-        `-- selected30_contact_sheet.png   # Contact sheet of the 30 selected input/reference pairs
+# Specular Highlight Detection and Inpainting
+
+This assignment focuses on detecting specular highlights in endoscopic images and restoring the affected regions using image inpainting techniques. This is organized into three main parts: baseline implementation, method improvements, and evaluation.
+
+## 1. Dataset (`data/`)
+
+Contains 30 selected endoscopic image pairs.
+
+- `PNG_Input/` – Original endoscopic input images.
+- `GT_PNG_Reference/` – Corresponding ground-truth reference images (`*_gt.png`).
+
+## 2. Annotation Masks (`masks/`)
+
+Contains manually created and automatically generated highlight masks.
+
+- `annotator_A/` – Masks created by Annotator A.
+- `annotator_B/` – Masks created by Annotator B.
+- `auto_proposals_part3A/` – Automatically generated masks used as annotation starting points.
+- `adjudicated/` – Final masks after reviewing annotation disagreements.
+
+## 3. Metadata (`metadata/`)
+
+- `selected30_manifest.csv` – Contains selected image pair IDs, filenames, dimensions, and file hashes.
+
+## 4. Experimental Results (`results/`)
+
+### 4.1 Baseline (`baseline/`)
+
+**Part 1: Fixed-HSV Detection and Inpainting**
+
+Contains intermediate detection masks, final masks, and restored images.
+
+- HSV thresholding and morphological operations (closing, opening, and dilation).
+- Final highlight masks.
+- Telea and Navier–Stokes inpainting results.
+- Visual comparisons, processing summaries, and baseline parameters.
+
+### 4.2 Improvements (`improvements_corrected/`)
+
+**Part 2: Improved Detection and Restoration Experiments**
+
+Contains outputs from the following experiments:
+
+1. **Adaptive Otsu:** Raw and final masks, with comparisons against fixed-HSV thresholding.
+2. **Dilation Optimization:** Comparison of different kernel sizes (3, 7, 15, and 25).
+3. **Inpainting Comparison:** Telea, Navier–Stokes, and Median Fill methods.
+4. **Aspect-Ratio Filtering (Optional):** Evaluation of optional mask filtering.
+5. **Resampling and Quantization (Required):** Sample outputs and comparisons under different image processing settings.
+6. **Reports:** CSV experiment summaries and JSON parameter settings.
+
+Note: `improvements/` is an initial preprocessing folder. The corrected Part 2 experiment outputs are stored in `improvements_corrected/`.
+
+### 4.3 Evaluation (`evaluation/`)
+
+**Part 3A: Detection Evaluation**
+
+Evaluates annotation agreement and highlight detection performance.
+
+- Annotator A/B agreement reports.
+- Adjudication review and disagreement visualizations.
+- Detection metrics: IoU, Precision, and Recall.
+- Failure analysis and visual comparisons.
+
+**Part 3B: Synthetic Restoration Evaluation**
+
+Evaluates restoration performance using artificially generated highlights.
+
+- Clean reference patches.
+- Synthetic highlights and their exact ground-truth masks.
+- Telea and Navier–Stokes restoration results.
+- Visual comparisons.
+- PSNR, SSIM, and patch manifests.
+
+## 5. General Visualizations (`results/visual_comparisons/`)
+
+Contains visual summaries of the selected dataset, including the contact sheet of the 30 input/reference image pairs.
+
+## Project Workflow
+
+**Dataset → Annotation → Baseline Implementation → Improvements → Evaluation**
+
+The project compares highlight detection and inpainting methods through quantitative metrics and visual analysis.
+
+## Technologies
+
+- Python
+- OpenCV
+- NumPy
+- Pandas
+- Matplotlib
+- Image Processing and Inpainting Techniques
